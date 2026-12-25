@@ -1,0 +1,27 @@
+{
+  "name": "toolshop-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI and API test automation for the Practice Software Testing Toolshop, built with Playwright and TypeScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed --workers=1",
+    "ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc",
+    "shop:start": "docker compose -f shop/docker-compose.yml up -d --wait",
+    "shop:reset": "docker compose -f shop/docker-compose.yml exec -T laravel-api php artisan migrate:fresh --seed --force",
+    "shop:stop": "docker compose -f shop/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}
